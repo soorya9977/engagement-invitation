@@ -1,0 +1,593 @@
+:root {
+  --maroon: #350811;
+  --deep-maroon: #25050c;
+  --gold: #e5c27a;
+  --light-gold: #f5dfac;
+}
+
+/* COMMON */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  width: 100%;
+  overflow-x: hidden;
+  background: var(--maroon);
+  color: var(--light-gold);
+  font-family: Georgia, serif;
+}
+
+.app {
+ min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.ornament {
+  color: var(--gold);
+  font-size: 25px;
+  letter-spacing: 12px;
+  margin: 25px 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 400;
+}
+
+/* ENVELOPE SCREEN */
+
+.envelope-screen {
+   min-height: 100vh;
+  width: 100%;
+
+  background:
+    radial-gradient(circle at center, #701c2c, #350811 75%);
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+
+  text-align: center;
+  padding: 45px 20px;
+}
+
+.invitation-content {
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.invitation-subtitle {
+  color: var(--gold);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+.invitation-heading {
+  font-size: clamp(38px, 7vw, 65px);
+  line-height: 1.2;
+  color: var(--light-gold);
+  margin: 20px 0;
+}
+
+/* ENVELOPE CONTAINER */
+
+.envelope-container {
+  position: relative;
+  width: 100%;
+  max-width: 350px;
+  height: 300px;
+  margin: 35px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1000px;
+}
+
+/* INVITATION CARD */
+
+.invitation-card {
+  position: absolute;
+  width: 220px;
+  height: 180px;
+  left: 50%;
+  top: 50%;
+  margin-left: -110px;
+  margin-top: -90px;
+
+  background: #fff8e8;
+  border: 2px solid var(--gold);
+  border-radius: 8px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  color: #701b2d;
+  z-index: 1;
+  box-shadow: 0 0 25px #d4af3755;
+}
+
+.invitation-card span {
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.invitation-card h2 {
+  font-size: 30px;
+  margin: 12px 0;
+}
+
+.invitation-card p {
+  font-size: 13px;
+}
+
+/* ENVELOPE */
+
+.envelope {
+  position: absolute;
+  width: 250px;
+  height: 160px;
+  left: 50%;
+  top: 50%;
+  margin-left: -125px;
+  margin-top: -80px;
+  z-index: 2;
+  filter: drop-shadow(0 0 15px #d5ac6255);
+}
+
+.envelope-body {
+   position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #741b2d, #350811);
+  border: 2px solid var(--gold);
+  border-radius: 5px;
+  z-index: 2;
+}
+
+.envelope-flap {
+    position: absolute;
+  inset: 0;
+
+  background: linear-gradient(135deg, #a33b4c, #741b2d);
+
+  clip-path: polygon(0 0, 100% 0, 50% 65%);
+
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+
+  border-top: 2px solid var(--gold);
+  z-index: 4;
+}
+
+
+ .envelope-seal {
+  position: absolute;
+  width: 55px;
+  height: 55px;
+
+  background: #650e20;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+
+  color: var(--light-gold);
+
+  left: 50%;
+  top: 50%;
+
+  margin-left: -27.5px;
+  margin-top: -27.5px;
+
+  z-index: 5;
+  box-shadow: 0 0 15px #e5c27a66;
+}
+
+.envelope-seal span {
+  color: #f4c6a0;
+}
+
+/* INVITATION DESCRIPTION */
+
+.invitation-description {
+  font-size: 18px;
+  line-height: 1.7;
+  max-width: 450px;
+  margin: 25px auto;
+  color: var(--light-gold);
+}
+
+/* OPEN BUTTON */
+
+.open-button {
+  margin-top: 20px;
+  padding: 15px 40px;
+
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--light-gold);
+
+  letter-spacing: 3px;
+  font-size: 14px;
+  cursor: pointer;
+
+  transition: 0.4s;
+}
+
+.open-button:hover {
+  background: var(--gold);
+  color: var(--maroon);
+  box-shadow: 0 0 25px #e5c27a66;
+}
+
+.open-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.bottom-text {
+  margin-top: 45px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  line-height: 1.8;
+  color: var(--gold);
+}
+
+/* HERO */
+
+.hero-section {
+  min-height: 85vh;
+  width: 100%;
+  padding: 100px 25px;
+
+  background: linear-gradient(
+    135deg,
+    #450b19,
+    #26050d
+  );
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.subtitle {
+  color: var(--gold);
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.couple-name {
+  font-size: clamp(30px, 6vw, 65px);
+  color: var(--light-gold);
+  letter-spacing: 3px;
+  margin: 25px 0;
+}
+
+.heart-divider {
+  color: var(--gold);
+  font-size: 35px;
+  margin: 25px;
+}
+
+.heart-divider span {
+  color: #e8b8a0;
+}
+
+.hero-description {
+  margin-top: 40px;
+  font-size: 22px;
+  line-height: 1.6;
+}
+
+/* EVENT DETAILS */
+
+.event-section {
+  width: 100%;
+  padding: 100px 20px;
+  background: #350811;
+
+  display: flex;
+  justify-content: center;
+  text-align: center;
+}
+
+.event-card {
+  width: 100%;
+  max-width: 650px;
+  border: 1px solid var(--gold);
+  padding: 60px 35px;
+
+  background: linear-gradient(
+    145deg,
+    #551222,
+    #300711
+  );
+}
+
+.event-card h2 {
+  font-size: 40px;
+  margin-bottom: 45px;
+  color: var(--light-gold);
+}
+
+.event-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin: 30px 0;
+  font-size: 20px;
+  line-height: 1.6;
+}
+
+.event-item svg {
+  color: var(--gold);
+  min-width: 25px;
+}
+
+/* COUNTDOWN */
+
+.countdown-section {
+  width: 100%;
+  padding: 100px 20px;
+  background: #26050c;
+  text-align: center;
+}
+
+.countdown-section h2 {
+  font-size: clamp(28px, 5vw, 45px);
+  margin-bottom: 55px;
+}
+
+.countdown-container {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.countdown-box {
+  border: 1px solid var(--gold);
+  min-width: 115px;
+  padding: 25px 15px;
+  background: #4a101e;
+}
+
+.countdown-box span {
+  font-size: 45px;
+  color: var(--gold);
+}
+
+.countdown-box p {
+  font-size: 17px;
+  margin-top: 10px;
+}
+
+/* LOCATION */
+
+.location-section {
+  width: 100%;
+  padding: 100px 20px;
+  background: #350811;
+  text-align: center;
+}
+
+.location-card {
+  max-width: 600px;
+  margin: auto;
+}
+
+.location-card svg {
+  color: var(--gold);
+}
+
+.location-card h2 {
+  font-size: 42px;
+  margin: 25px 0;
+}
+
+.location-card p {
+  font-size: 21px;
+  line-height: 1.8;
+}
+
+.map-button {
+  display: inline-block;
+  margin-top: 35px;
+  padding: 15px 35px;
+
+  border: 1px solid var(--gold);
+  text-decoration: none;
+  color: var(--light-gold);
+  letter-spacing: 2px;
+
+  transition: 0.3s;
+}
+
+.map-button:hover {
+  background: var(--gold);
+  color: var(--maroon);
+}
+
+/* CLOSING */
+
+.closing-section {
+  min-height: 75vh;
+  width: 100%;
+  padding: 100px 25px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+
+  background: linear-gradient(
+    135deg,
+    #5b1425,
+    #26050c
+  );
+}
+
+.closing-section h1 {
+  font-size: clamp(30px, 5vw, 50px);
+  color: var(--light-gold);
+  margin: 35px 0;
+}
+
+.closing-section p {
+  max-width: 650px;
+  font-size: 22px;
+  line-height: 1.8;
+  margin: auto;
+}
+
+.closing-section h3 {
+  margin: 30px 0;
+  color: var(--gold);
+  font-size: 25px;
+}
+
+.closing-section h2 {
+  font-size: clamp(20px, 4vw, 35px);
+  margin-top: 35px;
+}
+
+/* LANGUAGE SELECTOR */
+
+.language-selector {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 100;
+}
+
+.language-selector select {
+  padding: 10px 15px;
+  background: #4a101e;
+  color: var(--light-gold);
+  border: 1px solid var(--gold);
+  font-size: 15px;
+}
+
+/* MUSIC PLAYER */
+
+.music-player {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 100;
+}
+
+.music-player button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 12px 18px;
+
+  background: #4a101e;
+  border: 1px solid var(--gold);
+  color: var(--light-gold);
+  border-radius: 30px;
+  cursor: pointer;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+  .envelope-screen {
+    padding: 20px;
+  }
+
+  .invitation-subtitle {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .invitation-heading {
+    font-size: 38px;
+  }
+
+  .envelope-container {
+    height: 270px;
+  }
+
+.envelope {
+  width: 230px;
+  height: 145px;
+  margin-left: -115px;
+  margin-top: -72.5px;
+}
+
+  .invitation-card {
+    width: 200px;
+    height: 165px;
+    margin-left: -100px;
+    margin-top: -82px;
+  }
+
+  .invitation-description {
+    font-size: 16px;
+  }
+
+  .bottom-text {
+    font-size: 10px;
+    line-height: 1.8;
+  }
+
+  .couple-name {
+    font-size: 30px;
+  }
+
+  .event-card {
+    padding: 40px 20px;
+  }
+
+  .event-item {
+    font-size: 17px;
+    gap: 12px;
+  }
+
+  .countdown-container {
+    gap: 10px;
+  }
+
+  .countdown-box {
+    min-width: 125px;
+    padding: 18px 10px;
+  }
+
+  .countdown-box span {
+    font-size: 35px;
+  }
+
+  .music-player {
+    bottom: 12px;
+    right: 12px;
+  }
+
+}
